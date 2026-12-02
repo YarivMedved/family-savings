@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קופת חיסכון משפחתית - משפחת מדבד</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24 md:pb-12">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+                <!-- Brand -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-sm shrink-0">
+                        <i data-lucide="landmark" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">חיסכון משפחת מדבד</h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 truncate">הראל גמל להשקעה - מסלול מניות (1173390162)</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Pills -->
+                <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button type="button" data-switch-view="overview" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-white shadow text-slate-900 transition cursor-pointer">
+                        סקירת משפחה
+                    </button>
+                    <button type="button" data-switch-view="mika" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        מיקה
+                    </button>
+                    <button type="button" data-switch-view="roni" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        רוני
+                    </button>
+                    <button type="button" data-switch-view="yoav" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        יואב
+                    </button>
+                </nav>
+
+                <!-- Quick Action Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" onclick="openModal('modal-update-fund')" class="px-2.5 sm:px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">עדכון יתרה</span>
+                    </button>
+                    <button type="button" onclick="openModal('modal-transaction')" class="px-2.5 sm:px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">הפקדה / משיכה</span>
+                    </button>
+                    <button type="button" onclick="openModal('modal-settings')" title="הגדרות וסנכרון GitHub" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition cursor-pointer">
+                        <i data-lucide="settings" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Top Quick Switcher -->
+            <div class="grid grid-cols-4 gap-1.5 pb-2.5 md:hidden">
+                <button type="button" data-switch-view="overview" class="mobile-top-tab py-2.5 px-1 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                    <span>משפחה</span>
+                </button>
+                <button type="button" data-switch-view="mika" class="mobile-top-tab py-2.5 px-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                    <span>מיקה</span>
+                </button>
+                <button type="button" data-switch-view="roni" class="mobile-top-tab py-2.5 px-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                    <span>רוני</span>
+                </button>
+                <button type="button" data-switch-view="yoav" class="mobile-top-tab py-2.5 px-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                    <span>יואב</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: FAMILY OVERVIEW -->
+        <!-- ===================================================================== -->
+        <section id="view-overview" class="space-y-6">
+            <!-- Status & Fund Info Bar -->
+            <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600"></i>
+                        <span>נכון לתאריך: <strong id="last-updated-date" class="text-slate-900">2026-09-30</strong></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+                        <i data-lucide="percent" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600"></i>
+                        <span>דמי ניהול שנתיים: <strong id="display-mgmt-fee-rate" class="text-slate-900">0.70%</strong></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+                        <i data-lucide="receipt" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-600"></i>
+                        <span>נגבו: <strong id="display-accumulated-fees" class="text-slate-900">265 ₪</strong></span>
+                    </div>
+                    <div id="github-sync-badge" class="hidden items-center gap-1.5 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200 text-emerald-800">
+                        <i data-lucide="cloud-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600"></i>
+                        <span id="github-sync-status-text" class="font-bold">מסונכרן ל-GitHub</span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="takeMonthlySnapshot()" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <span>שמור סנפשוט חודשי</span>
+                </button>
+            </div>
+
+            <!-- Top KPI Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Total Gross Value -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-bold mb-1">
+                        <span>יתרת קופה כוללת (ברוטו)</span>
+                        <i data-lucide="wallet" class="w-4 h-4 text-indigo-600"></i>
+                    </div>
+                    <div id="kpi-total-gross" class="text-2xl sm:text-3xl font-extrabold text-slate-900">64,229 ₪</div>
+                    <div id="kpi-unit-price" class="text-xs text-slate-500 mt-1">שער יחידה: 1.0196 ₪</div>
+                </div>
+
+                <!-- Total Principal -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-bold mb-1">
+                        <span>סך קרן מושקעת (נטו הפקדות)</span>
+                        <i data-lucide="piggy-bank" class="w-4 h-4 text-slate-600"></i>
+                    </div>
+                    <div id="kpi-total-principal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">62,991 ₪</div>
+                    <div class="text-xs text-slate-500 mt-1">בניכוי משיכות קודמות</div>
+                </div>
+
+                <!-- Gross Profit & Return % -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-bold mb-1">
+                        <span>רווח מצטבר בקופה (ברוטו)</span>
+                        <span id="kpi-gross-return-pct" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">+1.96%</span>
+                    </div>
+                    <div id="kpi-total-profit-gross" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">+1,238 ₪</div>
+                    <div class="text-xs text-slate-500 mt-1">לאחר ניכוי דמי ניהול</div>
+                </div>
+
+                <!-- Net Value After Tax -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-bold mb-1">
+                        <span>שווי נטו למשיכה (אחרי 25% מס)</span>
+                        <span id="kpi-net-return-pct" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">+1.47% נטו</span>
+                    </div>
+                    <div id="kpi-total-net" class="text-2xl sm:text-3xl font-extrabold text-indigo-700">63,920 ₪</div>
+                    <div id="kpi-tax-deduction" class="text-xs text-slate-500 mt-1">ניכוי מס רעיוני: 309 ₪</div>
+                </div>
+            </div>
+
+            <!-- Family Member Cards -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">חלוקת הקופה לפי בני המשפחה (ברוטו בקופה)</h2>
+                    <span class="text-xs text-slate-500">לחץ על כרטיס ילד למעבר לדף האישי</span>
+                </div>
+                <div id="members-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Growth Chart & Recent Transactions -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Stacked Growth Chart -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">התפתחות הצבירה לפי רבעונים וסנפשוטים</h3>
+                            <p class="text-xs text-slate-500">הצטרפות מיקה, רוני ויואב ב-01/04/2026</p>
+                        </div>
+                    </div>
+                    <div class="h-64 sm:h-72 w-full">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Transactions Feed -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col">
+                    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-slate-900">יומן פעולות ודוחות</h3>
+                        <i data-lucide="history" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div id="transactions-list" class="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Breakdown Table -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900">טבלת פירוט מלאה (קרן, ברוטו, מס ונטו)</h3>
+                        <p class="text-xs text-slate-500">מציגה את הקרן היחסית לאחר משיכות וניכוי מס רווחי הון (25%)</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">בן משפחה</th>
+                                <th class="px-4 py-3">חלק בקופה</th>
+                                <th class="px-4 py-3">קרן מושקעת</th>
+                                <th class="px-4 py-3">שווי ברוטו</th>
+                                <th class="px-4 py-3">רווח ברוטו (%)</th>
+                                <th class="px-4 py-3">מס רעיוני (25%)</th>
+                                <th class="px-4 py-3">שווי נטו למשיכה</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailed-breakdown-body" class="divide-y divide-slate-100">
+                            <!-- Rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: INDIVIDUAL CHILD PORTAL -->
+        <!-- ===================================================================== -->
+        <section id="view-child-portal" class="hidden space-y-6">
+            <!-- Child Header Card -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div id="child-avatar" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-pink-600 text-white flex items-center justify-center text-xl sm:text-2xl font-extrabold shadow-md">
+                        מ
+                    </div>
+                    <div>
+                        <h2 id="child-portal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">החיסכון של מיקה</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">מועד הצטרפות לקופה: 01/04/2026 • הראל גמל להשקעה (מניות)</p>
+                    </div>
+                </div>
+                <button type="button" data-switch-view="overview" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <span>חזרה לסקירת המשפחה</span>
+                </button>
+            </div>
+
+            <!-- Child KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md">
+                    <div class="text-indigo-100 text-xs font-bold mb-1">הסכום שלך נטו ביד (אחרי מס)</div>
+                    <div id="child-net-value" class="text-3xl font-extrabold">3,174 ₪</div>
+                    <div class="text-indigo-200 text-xs mt-1">הסכום שתקבל/י אם תמשוך/י היום</div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="text-slate-500 text-xs font-bold mb-1">כסף שהפקדת (קרן נוכחית)</div>
+                    <div id="child-principal" class="text-2xl sm:text-3xl font-extrabold text-slate-900">3,000 ₪</div>
+                    <div class="text-xs text-slate-500 mt-1">שווי בקופה לפני מס: <strong id="child-gross-value">3,233 ₪</strong></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+                    <div class="text-slate-500 text-xs font-bold mb-1">רווח נטו שנצבר עבורך</div>
+                    <div id="child-net-profit" class="text-xl sm:text-2xl font-extrabold text-emerald-600">+174 ₪ (+5.82%)</div>
+                    <div id="child-tax-note" class="text-xs text-slate-500 mt-1">רווח ברוטו: 233 ₪ | מס: 58 ₪</div>
+                </div>
+            </div>
+
+            <!-- Compound Interest Simulator -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
+                            <span>הקסם של ריבית דריבית: כמה הכסף שלך יהיה שווה בעתיד?</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500">בדוק/י מה יקרה לחיסכון שלך אם תשאיר/י אותו מושקע לאורך זמן (כולל חישוב דמי ניהול ו-25% מס)</p>
+                    </div>
+                </div>
+
+                <!-- Simulator Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <label for="sim-rate-slider" class="text-slate-700">תשואה שנתית משוערת (ברוטו):</label>
+                            <span id="sim-rate-display" class="text-indigo-700 font-extrabold text-sm">8.0%</span>
+                        </div>
+                        <input type="range" id="sim-rate-slider" min="3" max="12" step="0.5" value="8" oninput="updateChildSimulator()" class="w-full accent-indigo-600 cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span>סולידי (3%)</span>
+                            <span>מאוזן (7%)</span>
+                            <span>מנייתי (10%+)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="sim-monthly-add" class="block text-xs font-bold text-slate-700 mb-1.5">תוספת חיסכון חודשית (אופציונלי, בש"ח):</label>
+                        <input type="number" id="sim-monthly-add" value="0" min="0" step="50" oninput="updateChildSimulator()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-900">
+                        <p class="text-[11px] text-slate-500 mt-1">נסה/י להוסיף 100 ₪ בחודש ולראות איך הסכום מזנק!</p>
+                    </div>
+                </div>
+
+                <!-- 2, 5, 10 Year Forecast Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <div class="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-bold text-indigo-700 mb-1">בעוד שנתיים (2 שנים)</div>
+                        <div id="sim-val-2y" class="text-2xl font-extrabold text-slate-900">0 ₪</div>
+                        <div id="sim-profit-2y" class="text-xs font-bold text-emerald-600 mt-1">רווח נטו: +0 ₪</div>
+                    </div>
+
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center shadow-sm">
+                        <div class="text-xs font-bold text-indigo-800 mb-1">בעוד 5 שנים</div>
+                        <div id="sim-val-5y" class="text-2xl sm:text-3xl font-extrabold text-indigo-900">0 ₪</div>
+                        <div id="sim-profit-5y" class="text-xs font-bold text-emerald-600 mt-1">רווח נטו: +0 ₪</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
+                        <div class="text-xs font-bold text-emerald-800 mb-1">בעוד 10 שנים 🚀</div>
+                        <div id="sim-val-10y" class="text-2xl sm:text-3xl font-extrabold text-emerald-900">0 ₪</div>
+                        <div id="sim-profit-10y" class="text-xs font-bold text-emerald-700 mt-1">רווח נטו: +0 ₪</div>
+                    </div>
+                </div>
+
+                <!-- Simulator Chart -->
+                <div class="h-64 w-full pt-2">
+                    <canvas id="childSimulatorChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Child History Chart & Transactions -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <h3 class="text-base font-extrabold text-slate-900 mb-3">התקדמות החיסכון עד היום</h3>
+                    <div class="h-56 w-full">
+                        <canvas id="childHistoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-slate-100">
+                        <h3 class="text-base font-extrabold text-slate-900">ההפקדות והמשיכות שלי</h3>
+                    </div>
+                    <div id="child-transactions-list" class="divide-y divide-slate-100 max-h-60 overflow-y-auto">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 grid grid-cols-4 md:hidden z-30 shadow-lg">
+        <button type="button" data-switch-view="overview" class="mobile-bottom-tab py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-indigo-700 bg-indigo-50/70 border-t-2 border-indigo-600 cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>משפחה</span>
+        </button>
+        <button type="button" data-switch-view="mika" class="mobile-bottom-tab py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-500 cursor-pointer">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span>מיקה</span>
+        </button>
+        <button type="button" data-switch-view="roni" class="mobile-bottom-tab py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-500 cursor-pointer">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span>רוני</span>
+        </button>
+        <button type="button" data-switch-view="yoav" class="mobile-bottom-tab py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-500 cursor-pointer">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span>יואב</span>
+        </button>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: UPDATE FUND VALUATION -->
+    <!-- ========================================================================= -->
+    <div id="modal-update-fund" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-extrabold text-slate-900">עדכון יתרת קופה מדוח הראל</h3>
+                <button type="button" onclick="closeModal('modal-update-fund')" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleFundUpdate(event)" class="space-y-4 mt-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">תאריך הדוח / העדכון</label>
+                    <input type="date" id="fund-update-date" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">יתרת כספים כוללת בקופה (בש"ח)</label>
+                    <input type="number" step="0.01" id="fund-new-balance" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-base font-extrabold text-indigo-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">דמי ניהול מצטברים שנגבו (בש"ח)</label>
+                    <input type="number" step="0.01" id="fund-new-fees" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">תיאור / הערה (לדוגמה: דוח רבעון 4)</label>
+                    <input type="text" id="fund-update-note" placeholder="דוח חודשי / רבעוני הראל" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-update-fund')" class="px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">ביטול</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm cursor-pointer">עדכן שער יחידה</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: DEPOSIT / WITHDRAWAL -->
+    <!-- ========================================================================= -->
+    <div id="modal-transaction" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-extrabold text-slate-900">הפקדה או משיכה (לפי יחידות)</h3>
+                <button type="button" onclick="closeModal('modal-transaction')" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleTransactionSubmit(event)" class="space-y-4 mt-4">
+                <input type="hidden" id="tx-type" value="deposit">
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <button type="button" id="btn-type-deposit" onclick="toggleTxType('deposit')" class="py-2 rounded-lg font-bold text-sm bg-white shadow text-emerald-700 transition cursor-pointer">הפקדה (+)</button>
+                    <button type="button" id="btn-type-withdraw" onclick="toggleTxType('withdraw')" class="py-2 rounded-lg font-bold text-sm text-slate-600 transition cursor-pointer">משיכה (-)</button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">עבור מי הפעולה?</label>
+                    <select id="tx-member" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold">
+                        <option value="mika">מיקה</option>
+                        <option value="roni">רוני</option>
+                        <option value="yoav">יואב</option>
+                        <option value="yariv">יריב</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">תאריך</label>
+                        <input type="date" id="tx-date" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">סכום (בש"ח)</label>
+                        <input type="number" step="0.01" id="tx-amount" required placeholder="1000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-extrabold">
+                    </div>
+                </div>
+
+                <div id="liquid-payout-container" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-xl">
+                    <label class="flex items-start gap-2 cursor-pointer text-xs text-amber-900">
+                        <input type="checkbox" id="tx-liquid-payout" checked class="mt-0.5 accent-amber-600">
+                        <span><strong>תשלום מכסף נזיל של יריב:</strong> הקופה בהראל לא תיפגע, ויחידות ההשתתפות שנמשכו מהילד יועברו על שם יריב.</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">הערה</label>
+                    <input type="text" id="tx-note" placeholder="לדוגמה: מתנת יום הולדת / משיכה לאופניים" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-transaction')" class="px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">ביטול</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm cursor-pointer">בצע פעולה</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: SETTINGS & GITHUB CLOUD SYNC -->
+    <!-- ========================================================================= -->
+    <div id="modal-settings" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 my-8">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-extrabold text-slate-900">הגדרות קופה וסנכרון GitHub</h3>
+                <button type="button" onclick="closeModal('modal-settings')" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 mt-4">
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">סכומי כניסה של הילדים (נכון ל-01/04/2026)</h4>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">מיקה (₪)</label>
+                            <input type="number" id="init-mika" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">רוני (₪)</label>
+                            <input type="number" id="init-roni" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">יואב (₪)</label>
+                            <input type="number" id="init-yoav" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">מס רווחי הון (%)</label>
+                        <input type="number" id="set-tax-rate" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">דמי ניהול שנתיים (%)</label>
+                        <input type="number" step="0.01" id="set-fee-rate" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                </div>
+
+                <button type="button" onclick="saveSettings()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow-sm transition cursor-pointer">
+                    שמור הגדרות קופה
+                </button>
+            </div>
+
+            <!-- GitHub Sync Section -->
+            <div class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+                <h4 class="text-xs font-bold uppercase text-slate-500 flex items-center gap-1.5">
+                    <i data-lucide="github" class="w-4 h-4 text-slate-800"></i>
+                    סנכרון ישיר ואוטומטי מול GitHub (שמירה בענן)
+                </h4>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5 text-xs">
+                    <p class="text-slate-600 leading-relaxed">
+                        הזן פרטי חיבור למאגר שלך (ה-Token נשמר <strong>אך ורק בדפדפן שלך</strong> ולא נחשף לילדים). כל שינוי שתבצע יישמר אוטומטית לקובץ <code>data.json</code> ב-GitHub.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-0.5">שם משתמש ב-GitHub</label>
+                            <input type="text" id="gh-owner" placeholder="לדוגמה: yarivmedved" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-0.5">שם המאגר (Repository)</label>
+                            <input type="text" id="gh-repo" placeholder="family-savings" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-0.5">ענף (Branch)</label>
+                            <input type="text" id="gh-branch" value="main" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold text-slate-700 mb-0.5">Personal Access Token (עם הרשאת Contents)</label>
+                            <input type="password" id="gh-token" placeholder="github_pat_... או ghp_..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button type="button" onclick="saveGitHubConfig()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg transition cursor-pointer">
+                            שמור חיבור וסנכרן עכשיו
+                        </button>
+                        <button type="button" onclick="pushStateToGitHub(true)" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition cursor-pointer">
+                            דחוף נתונים ל-GitHub כעת
+                        </button>
+                    </div>
+                </div>
+
+                <h4 class="text-xs font-bold uppercase text-slate-500 pt-1">גיבוי מקומי ואיפוס</h4>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="exportToCSV()" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>ייצוא יומן ל-CSV</span>
+                    </button>
+                    <button type="button" onclick="resetToHarelDefaults()" class="py-2 px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>אפס לדוחות הראל</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // הגדרות קבועות ומבנה נתונים ראשוני (מבוסס על 4 דוחות הראל שצורפו)
+        // ============================================================================
+        const STORAGE_KEY = 'medved_family_harel_fund_v3';
+        const GH_CONFIG_KEY = 'medved_family_gh_config_v1';
+        const INITIAL_TOTAL_FUND = 62991.32;
+        const KIDS_ENTRY_UNIT_PRICE = 59604 / 62991.32; // שער יחידה נכון ל-01/04/2026 (לאחר דוח רבעון 1)
+        const EMBEDDED_STATE = null;
+
+        const MEMBERS_META = {
+            mika: {
+                name: 'מיקה',
+                initial: 'מ',
+                color: '#ec4899',
+                bgClass: 'bg-pink-100',
+                textClass: 'text-pink-700',
+                badgeBg: 'bg-pink-600'
+            },
+            roni: {
+                name: 'רוני',
+                initial: 'ר',
+                color: '#8b5cf6',
+                bgClass: 'bg-violet-100',
+                textClass: 'text-violet-700',
+                badgeBg: 'bg-violet-600'
+            },
+            yoav: {
+                name: 'יואב',
+                initial: 'י',
+                color: '#0ea5e9',
+                bgClass: 'bg-sky-100',
+                textClass: 'text-sky-700',
+                badgeBg: 'bg-sky-600'
+            },
+            yariv: {
+                name: 'יריב',
+                initial: 'א',
+                color: '#10b981',
+                bgClass: 'bg-emerald-100',
+                textClass: 'text-emerald-700',
+                badgeBg: 'bg-emerald-600'
+            }
+        };
+
+        function getDefaultState() {
+            const mikaUnits = 3000 / KIDS_ENTRY_UNIT_PRICE;
+            const roniUnits = 15000 / KIDS_ENTRY_UNIT_PRICE;
+            const yoavUnits = 18000 / KIDS_ENTRY_UNIT_PRICE;
+            const totalKidsUnits = mikaUnits + roniUnits + yoavUnits;
+            const yarivUnits = INITIAL_TOTAL_FUND - totalKidsUnits;
+
+            return {
+                fundName: 'הראל גמל להשקעה - מניות (1173390162)',
+                lastUpdated: '2026-09-30',
+                currentFundBalance: 64229,
+                accumulatedFees: 265,
+                annualMgmtFeeRate: 0.70,
+                taxRate: 25,
+                initialAllocations: {
+                    mika: 3000,
+                    roni: 15000,
+                    yoav: 18000
+                },
+                members: {
+                    mika: { units: mikaUnits, principal: 3000 },
+                    roni: { units: roniUnits, principal: 15000 },
+                    yoav: { units: yoavUnits, principal: 18000 },
+                    yariv: { units: yarivUnits, principal: yarivUnits * 1.0 }
+                },
+                snapshots: [
+                    { date: '2026-02-23', label: 'פתיחה (ניוד ממור)', fundBalance: 62991.32, unitPrice: 1.0000, fees: 0 },
+                    { date: '2026-03-31', label: 'רבעון 1 (2026)', fundBalance: 59604, unitPrice: 59604 / 62991.32, fees: 42 },
+                    { date: '2026-06-30', label: 'רבעון 2 (2026)', fundBalance: 62308, unitPrice: 62308 / 62991.32, fees: 154 },
+                    { date: '2026-09-30', label: 'רבעון 3 (2026)', fundBalance: 64229, unitPrice: 64229 / 62991.32, fees: 265 }
+                ],
+                transactions: [
+                    {
+                        id: 'tx_init_20260223',
+                        date: '2026-02-23',
+                        type: 'deposit',
+                        member: 'yariv',
+                        amount: 62991.32,
+                        unitsDelta: 62991.32,
+                        unitPrice: 1.0000,
+                        note: 'פתיחת קופה בהראל (ניוד ממור גמל להשקעה)'
+                    },
+                    {
+                        id: 'tx_q1_20260331',
+                        date: '2026-03-31',
+                        type: 'valuation',
+                        member: 'all',
+                        amount: 59604,
+                        unitsDelta: 0,
+                        unitPrice: 59604 / 62991.32,
+                        note: 'דוח רבעון 1 הראל (לאחר 42 ₪ דמי ניהול)'
+                    },
+                    {
+                        id: 'tx_kids_20260401',
+                        date: '2026-04-01',
+                        type: 'deposit',
+                        member: 'mika',
+                        amount: 3000,
+                        unitsDelta: mikaUnits,
+                        unitPrice: KIDS_ENTRY_UNIT_PRICE,
+                        note: 'הצטרפות מיקה לחיסכון המשפחתי'
+                    },
+                    {
+                        id: 'tx_roni_20260401',
+                        date: '2026-04-01',
+                        type: 'deposit',
+                        member: 'roni',
+                        amount: 15000,
+                        unitsDelta: roniUnits,
+                        unitPrice: KIDS_ENTRY_UNIT_PRICE,
+                        note: 'הצטרפות רוני לחיסכון המשפחתי'
+                    },
+                    {
+                        id: 'tx_yoav_20260401',
+                        date: '2026-04-01',
+                        type: 'deposit',
+                        member: 'yoav',
+                        amount: 18000,
+                        unitsDelta: yoavUnits,
+                        unitPrice: KIDS_ENTRY_UNIT_PRICE,
+                        note: 'הצטרפות יואב לחיסכון המשפחתי'
+                    },
+                    {
+                        id: 'tx_q2_20260630',
+                        date: '2026-06-30',
+                        type: 'valuation',
+                        member: 'all',
+                        amount: 62308,
+                        unitsDelta: 0,
+                        unitPrice: 62308 / 62991.32,
+                        note: 'דוח רבעון 2 הראל (דמי ניהול מצטברים: 154 ₪)'
+                    },
+                    {
+                        id: 'tx_q3_20260930',
+                        date: '2026-09-30',
+                        type: 'valuation',
+                        member: 'all',
+                        amount: 64229,
+                        unitsDelta: 0,
+                        unitPrice: 64229 / 62991.32,
+                        note: 'דוח רבעון 3 הראל (דמי ניהול מצטברים: 265 ₪)'
+                    }
+                ]
+            };
+        }
+
+        function loadState() {
+            if (EMBEDDED_STATE && EMBEDDED_STATE.members) {
+                return EMBEDDED_STATE;
+            }
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.members && typeof parsed.currentFundBalance === 'number') {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('Storage load fallback:', e);
+            }
+            return getDefaultState();
+        }
+
+        let state = loadState();
+        let activeView = 'overview';
+        let growthChartInstance = null;
+        let childHistoryChartInstance = null;
+        let childSimChartInstance = null;
+
+        function saveState(skipCloudSync = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Storage save fallback:', e);
+            }
+            if (!skipCloudSync) {
+                pushStateToGitHub(false);
+            }
+        }
+
+        // ============================================================================
+        // סנכרון דו-כיווני ישיר מול GitHub (שמירה אוטומטית בענן וטעינה לילדים)
+        // ============================================================================
+        function getGitHubConfig() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            const host = window.location.hostname;
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            if (host.endsWith('.github.io') && pathParts.length > 0) {
+                return {
+                    owner: host.replace('.github.io', ''),
+                    repo: pathParts[0],
+                    branch: 'main',
+                    token: ''
+                };
+            }
+            return { owner: '', repo: '', branch: 'main', token: '' };
+        }
+
+        function saveGitHubConfig() {
+            const cfg = {
+                owner: document.getElementById('gh-owner').value.trim(),
+                repo: document.getElementById('gh-repo').value.trim(),
+                branch: document.getElementById('gh-branch').value.trim() || 'main',
+                token: document.getElementById('gh-token').value.trim()
+            };
+            localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+            updateGitHubBadge('מתחבר ל-GitHub...', 'pending');
+            pushStateToGitHub(true);
+        }
+
+        function updateGitHubBadge(text, status = 'ok') {
+            const badge = document.getElementById('github-sync-badge');
+            const statusText = document.getElementById('github-sync-status-text');
+            if (!badge || !statusText) return;
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+            statusText.textContent = text;
+            if (status === 'error') {
+                badge.className = 'flex items-center gap-1.5 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-800';
+            } else if (status === 'pending') {
+                badge.className = 'flex items-center gap-1.5 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200 text-amber-800';
+            } else {
+                badge.className = 'flex items-center gap-1.5 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200 text-emerald-800';
+            }
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        async function pullStateFromGitHub() {
+            const cfg = getGitHubConfig();
+            if (!cfg.owner || !cfg.repo) return;
+            try {
+                const rawUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch || 'main'}/data.json?t=${Date.now()}`;
+                const res = await fetch(rawUrl);
+                if (res.ok) {
+                    const remoteData = await res.json();
+                    if (remoteData && remoteData.members && remoteData.currentFundBalance) {
+                        state = remoteData;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        renderAll();
+                        updateGitHubBadge('מעודכן מ-GitHub', 'ok');
+                    }
+                }
+            } catch (err) {
+                console.warn('GitHub pull skipped:', err);
+            }
+        }
+
+        async function pushStateToGitHub(manualTrigger = false) {
+            const cfg = getGitHubConfig();
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                if (manualTrigger) {
+                    showToast('נא למלא שם משתמש, שם מאגר ו-Token בהגדרות GitHub', 'error');
+                }
+                return;
+            }
+
+            updateGitHubBadge('שומר ל-GitHub...', 'pending');
+            const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data.json`;
+            const headers = {
+                'Authorization': `Bearer ${cfg.token}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            try {
+                let sha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${cfg.branch || 'main'}`, { headers });
+                if (getRes.ok) {
+                    const fileInfo = await getRes.json();
+                    sha = fileInfo.sha;
+                }
+
+                const body = {
+                    message: `עדכון קופת חיסכון משפחתית (${state.lastUpdated || new Date().toISOString().split('T')[0]})`,
+                    content: utf8ToBase64(JSON.stringify(state, null, 2)),
+                    branch: cfg.branch || 'main'
+                };
+                if (sha) body.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(body)
+                });
+
+                if (putRes.ok) {
+                    const timeStr = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+                    updateGitHubBadge(`נשמר ב-GitHub (${timeStr})`, 'ok');
+                    if (manualTrigger) showToast('הנתונים נשמרו בהצלחה ב-GitHub וזמינים לכל המשפחה!', 'success');
+                } else {
+                    const errData = await putRes.json().catch(() => ({}));
+                    updateGitHubBadge('שגיאת שמירה ל-GitHub', 'error');
+                    if (manualTrigger) showToast(`שגיאה בשמירה ל-GitHub: ${errData.message || putRes.status}`, 'error');
+                }
+            } catch (err) {
+                updateGitHubBadge('שגיאת רשת מול GitHub', 'error');
+                if (manualTrigger) showToast('שגיאת תקשורת מול GitHub', 'error');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const existing = document.getElementById('toast-notification');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'toast-notification';
+            const colors = type === 'error'
+                ? 'bg-rose-600 text-white border-rose-700'
+                : type === 'success'
+                    ? 'bg-emerald-600 text-white border-emerald-700'
+                    : 'bg-slate-800 text-white border-slate-900';
+            toast.className = `fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-bold transition-opacity duration-300 ${colors}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+
+            if (id === 'modal-update-fund') {
+                document.getElementById('fund-update-date').value = new Date().toISOString().split('T')[0];
+                document.getElementById('fund-new-balance').value = state.currentFundBalance.toFixed(2);
+                document.getElementById('fund-new-fees').value = state.accumulatedFees.toFixed(2);
+                document.getElementById('fund-update-note').value = '';
+            } else if (id === 'modal-transaction') {
+                document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+                document.getElementById('tx-amount').value = '';
+                document.getElementById('tx-note').value = '';
+                toggleTxType('deposit');
+            } else if (id === 'modal-settings') {
+                document.getElementById('init-mika').value = state.initialAllocations.mika;
+                document.getElementById('init-roni').value = state.initialAllocations.roni;
+                document.getElementById('init-yoav').value = state.initialAllocations.yoav;
+                document.getElementById('set-tax-rate').value = state.taxRate;
+                document.getElementById('set-fee-rate').value = state.annualMgmtFeeRate;
+                const ghCfg = getGitHubConfig();
+                document.getElementById('gh-owner').value = ghCfg.owner || '';
+                document.getElementById('gh-repo').value = ghCfg.repo || '';
+                document.getElementById('gh-branch').value = ghCfg.branch || 'main';
+                document.getElementById('gh-token').value = ghCfg.token || '';
+            }
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // ============================================================================
+        // לוגיקת יחידות השתתפות, חישובי תשואה, דמי ניהול ומס
+        // ============================================================================
+        function getTotalUnits() {
+            return Object.values(state.members).reduce((sum, m) => sum + (Number(m.units) || 0), 0);
+        }
+
+        function getUnitPrice() {
+            const totalUnits = getTotalUnits();
+            if (totalUnits <= 0) return 1.0;
+            return state.currentFundBalance / totalUnits;
+        }
+
+        function formatCurrency(num) {
+            const val = Number(num) || 0;
+            return new Intl.NumberFormat('he-IL', {
+                style: 'currency',
+                currency: 'ILS',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(val);
+        }
+
+        function calculateMemberMetrics(memberKey) {
+            const member = state.members[memberKey];
+            const totalUnits = getTotalUnits();
+            const unitPrice = getUnitPrice();
+            const sharePct = totalUnits > 0 ? (member.units / totalUnits) * 100 : 0;
+
+            const grossValue = member.units * unitPrice;
+            const principal = Number(member.principal) || 0;
+            const grossProfit = grossValue - principal;
+            const grossReturnPct = principal > 0 ? (grossProfit / principal) * 100 : 0;
+
+            const taxRateDecimal = (Number(state.taxRate) || 25) / 100;
+            const estimatedTax = grossProfit > 0 ? grossProfit * taxRateDecimal : 0;
+            const netValue = grossValue - estimatedTax;
+            const netProfit = netValue - principal;
+            const netReturnPct = principal > 0 ? (netProfit / principal) * 100 : 0;
+
+            const allocatedFees = (state.accumulatedFees || 0) * (sharePct / 100);
+
+            return {
+                key: memberKey,
+                meta: MEMBERS_META[memberKey],
+                units: member.units,
+                sharePct,
+                principal,
+                grossValue,
+                grossProfit,
+                grossReturnPct,
+                estimatedTax,
+                netValue,
+                netProfit,
+                netReturnPct,
+                allocatedFees
+            };
+        }
+
+        // ============================================================================
+        // פעולות ניהול (עדכון דוח, הפקדה/משיכה, סנפשוט, הגדרות)
+        // ============================================================================
+        function handleFundUpdate(e) {
+            e.preventDefault();
+            const date = document.getElementById('fund-update-date').value;
+            const newBalance = parseFloat(document.getElementById('fund-new-balance').value);
+            const newFees = parseFloat(document.getElementById('fund-new-fees').value) || 0;
+            const note = document.getElementById('fund-update-note').value.trim() || 'עדכון יתרת קופה';
+
+            if (isNaN(newBalance) || newBalance < 0) return;
+
+            state.currentFundBalance = newBalance;
+            state.accumulatedFees = newFees;
+            state.lastUpdated = date;
+
+            const newUnitPrice = getUnitPrice();
+            state.snapshots.push({
+                date,
+                label: note,
+                fundBalance: newBalance,
+                unitPrice: newUnitPrice,
+                fees: newFees
+            });
+
+            state.transactions.push({
+                id: 'tx_' + Date.now(),
+                date,
+                type: 'valuation',
+                member: 'all',
+                amount: newBalance,
+                unitsDelta: 0,
+                unitPrice: newUnitPrice,
+                note: `${note} (שער יחידה: ${newUnitPrice.toFixed(4)} ₪)`
+            });
+
+            saveState();
+            closeModal('modal-update-fund');
+            renderAll();
+        }
+
+        function toggleTxType(type) {
+            document.getElementById('tx-type').value = type;
+            const btnDep = document.getElementById('btn-type-deposit');
+            const btnWith = document.getElementById('btn-type-withdraw');
+            const liquidContainer = document.getElementById('liquid-payout-container');
+
+            if (type === 'deposit') {
+                btnDep.className = 'py-2 rounded-lg font-bold text-sm bg-white shadow text-emerald-700 transition cursor-pointer';
+                btnWith.className = 'py-2 rounded-lg font-bold text-sm text-slate-600 transition cursor-pointer';
+                liquidContainer.classList.add('hidden');
+            } else {
+                btnWith.className = 'py-2 rounded-lg font-bold text-sm bg-white shadow text-rose-700 transition cursor-pointer';
+                btnDep.className = 'py-2 rounded-lg font-bold text-sm text-slate-600 transition cursor-pointer';
+                liquidContainer.classList.remove('hidden');
+            }
+        }
+
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            const type = document.getElementById('tx-type').value;
+            const memberKey = document.getElementById('tx-member').value;
+            const date = document.getElementById('tx-date').value;
+            const amount = parseFloat(document.getElementById('tx-amount').value);
+            const isLiquidPayout = document.getElementById('tx-liquid-payout').checked;
+            const note = document.getElementById('tx-note').value.trim();
+
+            if (isNaN(amount) || amount <= 0) return;
+
+            const unitPrice = getUnitPrice();
+            const unitsDelta = amount / unitPrice;
+            const member = state.members[memberKey];
+
+            if (type === 'deposit') {
+                member.units += unitsDelta;
+                member.principal += amount;
+                state.currentFundBalance += amount;
+                state.lastUpdated = date;
+
+                state.transactions.push({
+                    id: 'tx_' + Date.now(),
+                    date,
+                    type: 'deposit',
+                    member: memberKey,
+                    amount,
+                    unitsDelta,
+                    unitPrice,
+                    note: note || `הפקדה לחיסכון של ${MEMBERS_META[memberKey].name}`
+                });
+            } else {
+                const currentGross = member.units * unitPrice;
+                if (amount > currentGross + 0.01) {
+                    showToast('סכום המשיכה גבוה מיתרת התיק של הילד', 'error');
+                    return;
+                }
+                const ratioRemaining = Math.max(0, (currentGross - amount) / currentGross);
+                member.units -= unitsDelta;
+                member.principal = member.principal * ratioRemaining;
+
+                if (isLiquidPayout && memberKey !== 'yariv') {
+                    state.members.yariv.units += unitsDelta;
+                    state.members.yariv.principal += amount;
+                } else {
+                    state.currentFundBalance -= amount;
+                }
+                state.lastUpdated = date;
+
+                state.transactions.push({
+                    id: 'tx_' + Date.now(),
+                    date,
+                    type: 'withdraw',
+                    member: memberKey,
+                    amount,
+                    unitsDelta: -unitsDelta,
+                    unitPrice,
+                    note: note || (isLiquidPayout ? 'משיכה (שולם מכסף נזיל של יריב)' : 'משיכה מהקופה')
+                });
+            }
+
+            saveState();
+            closeModal('modal-transaction');
+            renderAll();
+        }
+
+        function takeMonthlySnapshot() {
+            const today = new Date().toISOString().split('T')[0];
+            const monthLabel = new Date().toLocaleDateString('he-IL', { month: 'short', year: 'numeric' });
+            const unitPrice = getUnitPrice();
+
+            state.snapshots.push({
+                date: today,
+                label: `סנפשוט ${monthLabel}`,
+                fundBalance: state.currentFundBalance,
+                unitPrice,
+                fees: state.accumulatedFees
+            });
+            state.lastUpdated = today;
+            saveState();
+            renderAll();
+            showToast('נשמר סנפשוט חודשי חדש!', 'success');
+        }
+
+        function saveSettings() {
+            const mikaInit = parseFloat(document.getElementById('init-mika').value) || 0;
+            const roniInit = parseFloat(document.getElementById('init-roni').value) || 0;
+            const yoavInit = parseFloat(document.getElementById('init-yoav').value) || 0;
+            const taxRate = parseFloat(document.getElementById('set-tax-rate').value);
+            const feeRate = parseFloat(document.getElementById('set-fee-rate').value);
+
+            if (!isNaN(taxRate)) state.taxRate = taxRate;
+            if (!isNaN(feeRate)) state.annualMgmtFeeRate = feeRate;
+
+            state.initialAllocations = { mika: mikaInit, roni: roniInit, yoav: yoavInit };
+
+            const entryUnitPrice = KIDS_ENTRY_UNIT_PRICE;
+            state.members.mika.principal = mikaInit;
+            state.members.mika.units = mikaInit / entryUnitPrice;
+
+            state.members.roni.principal = roniInit;
+            state.members.roni.units = roniInit / entryUnitPrice;
+
+            state.members.yoav.principal = yoavInit;
+            state.members.yoav.units = yoavInit / entryUnitPrice;
+
+            const totalKidsUnits = state.members.mika.units + state.members.roni.units + state.members.yoav.units;
+            state.members.yariv.units = Math.max(0, INITIAL_TOTAL_FUND - totalKidsUnits);
+            state.members.yariv.principal = state.members.yariv.units * 1.0;
+
+            saveState();
+            closeModal('modal-settings');
+            renderAll();
+            showToast('ההגדרות ויתרות הפתיחה עודכנו בהצלחה', 'success');
+        }
+
+        function resetToHarelDefaults() {
+            localStorage.removeItem(STORAGE_KEY);
+            state = getDefaultState();
+            saveState();
+            closeModal('modal-settings');
+            renderAll();
+            showToast('הנתונים אופסו לברירת המחדל של דוחות הראל', 'info');
+        }
+
+        function exportToCSV() {
+            const rows = [
+                ['תאריך', 'סוג פעולה', 'בן משפחה', 'סכום (ש"ח)', 'שער יחידה', 'הערה']
+            ];
+            state.transactions.forEach(tx => {
+                const name = tx.member === 'all' ? 'כל הקופה' : (MEMBERS_META[tx.member]?.name || tx.member);
+                rows.push([tx.date, tx.type, name, tx.amount, tx.unitPrice.toFixed(4), `"${tx.note || ''}"`]);
+            });
+            const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `family_savings_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ============================================================================
+        // רינדור ממשק המשתמש (סקירה משפחתית + אזור אישי לכל ילד)
+        // ============================================================================
+        function setText(id, text, className = null) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = text;
+            if (className !== null) el.className = className;
+        }
+
+        function renderAll() {
+            const unitPrice = getUnitPrice();
+            const memberKeys = ['mika', 'roni', 'yoav', 'yariv'];
+            const metricsList = memberKeys.map(k => calculateMemberMetrics(k));
+
+            const totalPrincipal = metricsList.reduce((s, m) => s + m.principal, 0);
+            const totalGross = state.currentFundBalance;
+            const totalGrossProfit = totalGross - totalPrincipal;
+            const totalGrossPct = totalPrincipal > 0 ? (totalGrossProfit / totalPrincipal) * 100 : 0;
+
+            const totalEstimatedTax = metricsList.reduce((s, m) => s + m.estimatedTax, 0);
+            const totalNet = totalGross - totalEstimatedTax;
+            const totalNetProfit = totalNet - totalPrincipal;
+            const totalNetPct = totalPrincipal > 0 ? (totalNetProfit / totalPrincipal) * 100 : 0;
+
+            setText('last-updated-date', state.lastUpdated);
+            setText('display-mgmt-fee-rate', `${state.annualMgmtFeeRate}%`);
+            setText('display-accumulated-fees', formatCurrency(state.accumulatedFees));
+
+            setText('kpi-total-gross', formatCurrency(totalGross));
+            setText('kpi-unit-price', `שער יחידה: ${unitPrice.toFixed(4)} ₪`);
+            setText('kpi-total-principal', formatCurrency(totalPrincipal));
+
+            setText(
+                'kpi-total-profit-gross',
+                (totalGrossProfit >= 0 ? '+' : '') + formatCurrency(totalGrossProfit),
+                `text-2xl sm:text-3xl font-extrabold ${totalGrossProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`
+            );
+
+            setText(
+                'kpi-gross-return-pct',
+                `${totalGrossPct >= 0 ? '+' : ''}${totalGrossPct.toFixed(2)}%`,
+                `text-xs font-extrabold px-2 py-0.5 rounded-full ${totalGrossPct >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`
+            );
+
+            setText('kpi-total-net', formatCurrency(totalNet));
+            setText('kpi-net-return-pct', `${totalNetPct >= 0 ? '+' : ''}${totalNetPct.toFixed(2)}% נטו`);
+            setText('kpi-tax-deduction', `ניכוי מס רעיוני: ${formatCurrency(totalEstimatedTax)}`);
+
+            renderMemberCards(metricsList);
+            renderDetailedTable(metricsList);
+            renderTransactions();
+            renderChart();
+
+            if (activeView !== 'overview') {
+                renderChildPortal(activeView);
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderMemberCards(metricsList) {
+            const container = document.getElementById('members-cards-grid');
+            if (!container) return;
+
+            container.innerHTML = metricsList.map(m => {
+                const isPositive = m.grossProfit >= 0;
+                const badgeColor = isPositive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700';
+                const clickableClass = m.key !== 'yariv' ? 'cursor-pointer hover:border-indigo-300' : '';
+                const dataAttr = m.key !== 'yariv' ? `data-switch-view="${m.key}"` : '';
+
+                return `
+                    <div ${dataAttr} class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm card-hover flex flex-col justify-between ${clickableClass}">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl ${m.meta.bgClass} ${m.meta.textClass} flex items-center justify-center font-extrabold text-base">
+                                        ${m.meta.initial}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900 leading-tight">${m.meta.name}</h3>
+                                        <span class="text-[11px] text-slate-500">${m.sharePct.toFixed(1)}% מהקופה</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${badgeColor}">
+                                    ${isPositive ? '+' : ''}${m.grossReturnPct.toFixed(2)}%
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-[11px] text-slate-500 font-medium">שווי בקופה (ברוטו)</div>
+                                <div class="text-2xl font-extrabold text-slate-900">${formatCurrency(m.grossValue)}</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+                            <div class="flex justify-between text-slate-600">
+                                <span>קרן מושקעת:</span>
+                                <span class="font-bold text-slate-800">${formatCurrency(m.principal)}</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>רווח ברוטו:</span>
+                                <span class="font-bold ${isPositive ? 'text-emerald-600' : 'text-rose-600'}">
+                                    ${isPositive ? '+' : ''}${formatCurrency(m.grossProfit)}
+                                </span>
+                            </div>
+                            <div class="flex justify-between text-indigo-700 bg-indigo-50/70 px-2 py-1 rounded-lg font-bold mt-1">
+                                <span>נטו ביד (אחרי מס):</span>
+                                <span>${formatCurrency(m.netValue)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDetailedTable(metricsList) {
+            const tbody = document.getElementById('detailed-breakdown-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = metricsList.map(m => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="px-4 py-3 font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${m.meta.color}"></span>
+                        ${m.meta.name}
+                    </td>
+                    <td class="px-4 py-3 text-slate-600">${m.sharePct.toFixed(2)}%</td>
+                    <td class="px-4 py-3 text-slate-800 font-medium">${formatCurrency(m.principal)}</td>
+                    <td class="px-4 py-3 font-bold text-slate-900">${formatCurrency(m.grossValue)}</td>
+                    <td class="px-4 py-3 font-bold ${m.grossProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
+                        ${m.grossProfit >= 0 ? '+' : ''}${formatCurrency(m.grossProfit)} (${m.grossReturnPct.toFixed(2)}%)
+                    </td>
+                    <td class="px-4 py-3 text-amber-700">${formatCurrency(m.estimatedTax)}</td>
+                    <td class="px-4 py-3 font-extrabold text-indigo-700">${formatCurrency(m.netValue)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderTransactions() {
+            const list = document.getElementById('transactions-list');
+            if (!list) return;
+
+            const sorted = [...state.transactions].reverse();
+            list.innerHTML = sorted.map(tx => {
+                const isDeposit = tx.type === 'deposit';
+                const isWithdraw = tx.type === 'withdraw';
+                const icon = isDeposit ? 'arrow-down-left' : isWithdraw ? 'arrow-up-right' : 'refresh-cw';
+                const badgeClass = isDeposit
+                    ? 'bg-emerald-50 text-emerald-600'
+                    : isWithdraw
+                        ? 'bg-rose-50 text-rose-600'
+                        : 'bg-indigo-50 text-indigo-600';
+                const memberName = tx.member === 'all' ? 'כל הקופה' : (MEMBERS_META[tx.member]?.name || '');
+
+                return `
+                    <div class="p-3.5 hover:bg-slate-50 transition flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-8 h-8 rounded-xl ${badgeClass} flex items-center justify-center shrink-0">
+                                <i data-lucide="${icon}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${tx.note}</div>
+                                <div class="text-[11px] text-slate-500">${tx.date} • ${memberName}</div>
+                            </div>
+                        </div>
+                        <div class="text-left shrink-0">
+                            <div class="text-xs sm:text-sm font-extrabold ${isWithdraw ? 'text-rose-600' : isDeposit ? 'text-emerald-600' : 'text-slate-900'}">
+                                ${isWithdraw ? '-' : isDeposit ? '+' : ''}${formatCurrency(tx.amount)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('growthChart');
+            if (!ctx || typeof Chart === 'undefined') return;
+
+            if (growthChartInstance) {
+                growthChartInstance.destroy();
+            }
+
+            const labels = state.snapshots.map(s => s.label);
+
+            const mikaData = state.snapshots.map(s => {
+                if (s.date < '2026-04-01') return 0;
+                return Math.round(state.members.mika.units * s.unitPrice);
+            });
+            const roniData = state.snapshots.map(s => {
+                if (s.date < '2026-04-01') return 0;
+                return Math.round(state.members.roni.units * s.unitPrice);
+            });
+            const yoavData = state.snapshots.map(s => {
+                if (s.date < '2026-04-01') return 0;
+                return Math.round(state.members.yoav.units * s.unitPrice);
+            });
+            const yarivData = state.snapshots.map(s => {
+                if (s.date < '2026-04-01') return Math.round(s.fundBalance);
+                const kidsSum = (state.members.mika.units + state.members.roni.units + state.members.yoav.units) * s.unitPrice;
+                return Math.max(0, Math.round(s.fundBalance - kidsSum));
+            });
+
+            growthChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'מיקה', data: mikaData, backgroundColor: MEMBERS_META.mika.color, borderRadius: 4 },
+                        { label: 'רוני', data: roniData, backgroundColor: MEMBERS_META.roni.color, borderRadius: 4 },
+                        { label: 'יואב', data: yoavData, backgroundColor: MEMBERS_META.yoav.color, borderRadius: 4 },
+                        { label: 'יריב', data: yarivData, backgroundColor: MEMBERS_META.yariv.color, borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: {
+                            stacked: true,
+                            ticks: {
+                                callback: v => v.toLocaleString('he-IL') + ' ₪'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Heebo' } } }
+                    }
+                }
+            });
+        }
+
+        // ============================================================================
+        // מעבר בין תצוגות ופורטל אישי לכל ילד + סימולטור ריבית דריבית
+        // ============================================================================
+        function switchView(viewName) {
+            activeView = viewName;
+            const overviewEl = document.getElementById('view-overview');
+            const childPortalEl = document.getElementById('view-child-portal');
+
+            document.querySelectorAll('[data-switch-view]').forEach(btn => {
+                const target = btn.getAttribute('data-switch-view');
+                if (btn.classList.contains('nav-pill')) {
+                    btn.className = target === viewName
+                        ? 'nav-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-white shadow text-slate-900 transition cursor-pointer'
+                        : 'nav-pill px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                } else if (btn.classList.contains('mobile-top-tab')) {
+                    btn.className = target === viewName
+                        ? 'mobile-top-tab py-2.5 px-1 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm flex flex-col items-center justify-center gap-0.5 cursor-pointer'
+                        : 'mobile-top-tab py-2.5 px-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 flex flex-col items-center justify-center gap-0.5 cursor-pointer';
+                } else if (btn.classList.contains('mobile-bottom-tab')) {
+                    btn.className = target === viewName
+                        ? 'mobile-bottom-tab py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-indigo-700 bg-indigo-50/70 border-t-2 border-indigo-600 cursor-pointer'
+                        : 'mobile-bottom-tab py-2 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-slate-500 cursor-pointer';
+                }
+            });
+
+            if (viewName === 'overview') {
+                overviewEl.classList.remove('hidden');
+                childPortalEl.classList.add('hidden');
+                renderChart();
+            } else {
+                overviewEl.classList.add('hidden');
+                childPortalEl.classList.remove('hidden');
+                renderChildPortal(viewName);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderChildPortal(childKey) {
+            const m = calculateMemberMetrics(childKey);
+            if (!m) return;
+
+            const avatar = document.getElementById('child-avatar');
+            avatar.textContent = m.meta.initial;
+            avatar.className = `w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white text-xl sm:text-2xl font-extrabold shadow-md ${m.meta.badgeBg}`;
+
+            document.getElementById('child-portal-title').textContent = `החיסכון של ${m.meta.name}`;
+            document.getElementById('child-net-value').textContent = formatCurrency(m.netValue);
+            document.getElementById('child-principal').textContent = formatCurrency(m.principal);
+            document.getElementById('child-gross-value').textContent = formatCurrency(m.grossValue);
+
+            const elNetProfit = document.getElementById('child-net-profit');
+            elNetProfit.textContent = `${m.netProfit >= 0 ? '+' : ''}${formatCurrency(m.netProfit)} (${m.netReturnPct.toFixed(2)}%)`;
+            elNetProfit.className = `text-xl sm:text-2xl font-extrabold ${m.netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            document.getElementById('child-tax-note').textContent = `רווח ברוטו: ${formatCurrency(m.grossProfit)} | מס: ${formatCurrency(m.estimatedTax)}`;
+
+            const histCtx = document.getElementById('childHistoryChart');
+            if (histCtx && typeof Chart !== 'undefined') {
+                if (childHistoryChartInstance) childHistoryChartInstance.destroy();
+                const relevantSnapshots = state.snapshots.filter(s => s.date >= '2026-04-01');
+                const labels = relevantSnapshots.map(s => s.label);
+                const grossSeries = relevantSnapshots.map(s => Math.round(m.units * s.unitPrice));
+                const principalSeries = relevantSnapshots.map(() => Math.round(m.principal));
+
+                childHistoryChartInstance = new Chart(histCtx, {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                label: 'שווי החיסכון (ברוטו)',
+                                data: grossSeries,
+                                borderColor: m.meta.color,
+                                backgroundColor: m.meta.color + '22',
+                                fill: true,
+                                tension: 0.3,
+                                borderWidth: 3
+                            },
+                            {
+                                label: 'סכום שהופקד (קרן)',
+                                data: principalSeries,
+                                borderColor: '#94a3b8',
+                                borderDash: [5, 5],
+                                fill: false,
+                                tension: 0,
+                                borderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Heebo' } } } },
+                        scales: { y: { ticks: { callback: v => v.toLocaleString('he-IL') + ' ₪' } } }
+                    }
+                });
+            }
+
+            const txList = document.getElementById('child-transactions-list');
+            const childTxs = state.transactions.filter(t => t.member === childKey).reverse();
+            txList.innerHTML = childTxs.length ? childTxs.map(tx => `
+                <div class="p-3.5 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-bold text-slate-800">${tx.note}</div>
+                        <div class="text-xs text-slate-500">${tx.date}</div>
+                    </div>
+                    <div class="text-sm font-extrabold ${tx.type === 'withdraw' ? 'text-rose-600' : 'text-emerald-600'}">
+                        ${tx.type === 'withdraw' ? '-' : '+'}${formatCurrency(tx.amount)}
+                    </div>
+                </div>
+            `).join('') : '<div class="p-4 text-center text-xs text-slate-500">אין עדיין תנועות אישיות</div>';
+
+            updateChildSimulator();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updateChildSimulator() {
+            if (activeView === 'overview') return;
+            const m = calculateMemberMetrics(activeView);
+            if (!m) return;
+
+            const annualRate = parseFloat(document.getElementById('sim-rate-slider').value) || 8;
+            const monthlyAdd = parseFloat(document.getElementById('sim-monthly-add').value) || 0;
+            document.getElementById('sim-rate-display').textContent = `${annualRate.toFixed(1)}%`;
+
+            const netAnnualRate = Math.max(0, (annualRate - (state.annualMgmtFeeRate || 0.7)) / 100);
+            const monthlyRate = Math.pow(1 + netAnnualRate, 1 / 12) - 1;
+            const taxDecimal = (state.taxRate || 25) / 100;
+
+            function projectYears(years) {
+                const months = years * 12;
+                let fvGross = m.grossValue * Math.pow(1 + monthlyRate, months);
+                if (monthlyAdd > 0 && monthlyRate > 0) {
+                    fvGross += monthlyAdd * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+                } else if (monthlyAdd > 0) {
+                    fvGross += monthlyAdd * months;
+                }
+                const totalInvested = m.principal + (monthlyAdd * months);
+                const profit = Math.max(0, fvGross - totalInvested);
+                const fvNet = fvGross - (profit * taxDecimal);
+                return { totalInvested, profitNet: fvNet - totalInvested, fvNet };
+            }
+
+            const p2 = projectYears(2);
+            const p5 = projectYears(5);
+            const p10 = projectYears(10);
+
+            document.getElementById('sim-val-2y').textContent = formatCurrency(p2.fvNet);
+            document.getElementById('sim-profit-2y').textContent = `רווח נטו: +${formatCurrency(p2.profitNet)}`;
+
+            document.getElementById('sim-val-5y').textContent = formatCurrency(p5.fvNet);
+            document.getElementById('sim-profit-5y').textContent = `רווח נטו: +${formatCurrency(p5.profitNet)}`;
+
+            document.getElementById('sim-val-10y').textContent = formatCurrency(p10.fvNet);
+            document.getElementById('sim-profit-10y').textContent = `רווח נטו: +${formatCurrency(p10.profitNet)}`;
+
+            const simCtx = document.getElementById('childSimulatorChart');
+            if (simCtx && typeof Chart !== 'undefined') {
+                if (childSimChartInstance) childSimChartInstance.destroy();
+                const yearsArr = [0, 1, 2, 3, 5, 7, 10];
+                const projData = yearsArr.map(y => y === 0 ? { totalInvested: m.principal, profitNet: Math.max(0, m.netProfit) } : projectYears(y));
+
+                childSimChartInstance = new Chart(simCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: yearsArr.map(y => y === 0 ? 'היום' : `עוד ${y} שנים`),
+                        datasets: [
+                            {
+                                label: 'כסף שהופקד (קרן)',
+                                data: projData.map(d => Math.round(d.totalInvested)),
+                                backgroundColor: '#94a3b8',
+                                borderRadius: 4
+                            },
+                            {
+                                label: 'רווח מצטבר מריבית דריבית (נטו)',
+                                data: projData.map(d => Math.round(d.profitNet)),
+                                backgroundColor: '#4f46e5',
+                                borderRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { stacked: true, grid: { display: false } },
+                            y: { stacked: true, ticks: { callback: v => v.toLocaleString('he-IL') + ' ₪' } }
+                        },
+                        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Heebo' } } } }
+                    }
+                });
+            }
+        }
+
+        // האזנה גלובלית למעבר בין תצוגות (מחשב + מובייל)
+        document.addEventListener('click', function (e) {
+            const switchTarget = e.target.closest('[data-switch-view]');
+            if (switchTarget) {
+                const viewName = switchTarget.getAttribute('data-switch-view');
+                if (viewName) switchView(viewName);
+            }
+        });
+
+        // אתחול ראשוני בטעינת הדף + משיכת נתונים עדכניים מ-GitHub
+        function initApp() {
+            try {
+                renderAll();
+                pullStateFromGitHub();
+            } catch (err) {
+                console.error('App initialization error:', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
