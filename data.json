@@ -1,0 +1,133 @@
+{
+  "fundName": "הראל גמל להשקעה - מניות (1173390162)",
+  "lastUpdated": "2026-09-30",
+  "currentFundBalance": 64229,
+  "accumulatedFees": 265,
+  "annualMgmtFeeRate": 0.7,
+  "taxRate": 25,
+  "initialAllocations": {
+    "mika": 3000,
+    "roni": 15000,
+    "yoav": 18000
+  },
+  "members": {
+    "mika": {
+      "units": 3170.49124219851,
+      "principal": 3000
+    },
+    "roni": {
+      "units": 15852.45621099255,
+      "principal": 15000
+    },
+    "yoav": {
+      "units": 19022.94745319106,
+      "principal": 18000
+    },
+    "yariv": {
+      "units": 24945.42509361788,
+      "principal": 24945.42509361788
+    }
+  },
+  "snapshots": [
+    {
+      "date": "2026-02-23",
+      "label": "פתיחה (ניוד ממור)",
+      "fundBalance": 62991.32,
+      "unitPrice": 1,
+      "fees": 0
+    },
+    {
+      "date": "2026-03-31",
+      "label": "רבעון 1 (2026)",
+      "fundBalance": 59604,
+      "unitPrice": 0.946225606956641,
+      "fees": 42
+    },
+    {
+      "date": "2026-06-30",
+      "label": "רבעון 2 (2026)",
+      "fundBalance": 62308,
+      "unitPrice": 0.9891521562018386,
+      "fees": 154
+    },
+    {
+      "date": "2026-09-30",
+      "label": "רבעון 3 (2026)",
+      "fundBalance": 64229,
+      "unitPrice": 1.0196484214015518,
+      "fees": 265
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_init_20260223",
+      "date": "2026-02-23",
+      "type": "deposit",
+      "member": "yariv",
+      "amount": 62991.32,
+      "unitsDelta": 62991.32,
+      "unitPrice": 1,
+      "note": "פתיחת קופה בהראל (ניוד ממור גמל להשקעה)"
+    },
+    {
+      "id": "tx_q1_20260331",
+      "date": "2026-03-31",
+      "type": "valuation",
+      "member": "all",
+      "amount": 59604,
+      "unitsDelta": 0,
+      "unitPrice": 0.946225606956641,
+      "note": "דוח רבעון 1 הראל (לאחר 42 ₪ דמי ניהול)"
+    },
+    {
+      "id": "tx_kids_20260401",
+      "date": "2026-04-01",
+      "type": "deposit",
+      "member": "mika",
+      "amount": 3000,
+      "unitsDelta": 3170.49124219851,
+      "unitPrice": 0.946225606956641,
+      "note": "הצטרפות מיקה לחיסכון המשפחתי"
+    },
+    {
+      "id": "tx_roni_20260401",
+      "date": "2026-04-01",
+      "type": "deposit",
+      "member": "roni",
+      "amount": 15000,
+      "unitsDelta": 15852.45621099255,
+      "unitPrice": 0.946225606956641,
+      "note": "הצטרפות רוני לחיסכון המשפחתי"
+    },
+    {
+      "id": "tx_yoav_20260401",
+      "date": "2026-04-01",
+      "type": "deposit",
+      "member": "yoav",
+      "amount": 18000,
+      "unitsDelta": 19022.94745319106,
+      "unitPrice": 0.946225606956641,
+      "note": "הצטרפות יואב לחיסכון המשפחתי"
+    },
+    {
+      "id": "tx_q2_20260630",
+      "date": "2026-06-30",
+      "type": "valuation",
+      "member": "all",
+      "amount": 62308,
+      "unitsDelta": 0,
+      "unitPrice": 0.9891521562018386,
+      "note": "דוח רבעון 2 הראל (דמי ניהול מצטברים: 154 ₪)"
+    },
+    {
+      "id": "tx_q3_20260930",
+      "date": "2026-09-30",
+      "type": "valuation",
+      "member": "all",
+      "amount": 64229,
+      "unitsDelta": 0,
+      "unitPrice": 1.0196484214015518,
+      "note": "דוח רבעון 3 הראל (דמי ניהול מצטברים: 265 ₪)"
+    }
+  ]
+}
